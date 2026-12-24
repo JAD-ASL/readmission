@@ -1,0 +1,17 @@
+services:
+  kafka:
+    image: apache/kafka:4.1.1
+    ports:
+      - "9092:9092"
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: hospital
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+volumes:
+  mysql_data:

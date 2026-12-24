@@ -7,3 +7,5 @@ mlartifacts/
 mlruns/
 data/drift.csv
 metrics/
+checkpoints/
+checkpoints/
