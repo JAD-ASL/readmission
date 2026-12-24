@@ -6,3 +6,4 @@ mlflow.db
 mlartifacts/
 mlruns/
 data/drift.csv
+metrics/
