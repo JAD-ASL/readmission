@@ -9,3 +9,6 @@ data/drift.csv
 metrics/
 checkpoints/
 checkpoints/
+reports/
+.venv-airflow/
+airflow_home/

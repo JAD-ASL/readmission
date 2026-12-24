@@ -1,5 +1,6 @@
 """Recherche Optuna (régression logistique ou GBT), suivie dans MLflow."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -47,7 +48,7 @@ def git_commit() -> str:
 
 def main():
     cfg = yaml.safe_load(open("params.yaml"))["train"]
-    df = pd.read_csv("data/raw.csv")
+    df = pd.read_csv(os.getenv("TRAIN_DATA", "data/raw.csv"))
     X_train, X_test, y_train, y_test = train_test_split(
         df[FEATURES], df[TARGET], test_size=cfg["test_size"],
         random_state=cfg["seed"], stratify=df[TARGET])
