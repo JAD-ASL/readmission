@@ -1,0 +1,41 @@
+name: CI MLOps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests unitaires
+        run: pytest -v
+
+  data-and-model:
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Générer les données
+        run: python -m src.make_dataset
+      - name: Valider les données (Pandera)
+        run: python -m src.validate_data
+      - name: Entraîner
+        run: python -m src.train
+      - name: Quality gate
+        run: python -m src.quality_gate
