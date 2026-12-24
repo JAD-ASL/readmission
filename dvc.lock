@@ -1,0 +1,30 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: python -m src.make_dataset
+    deps:
+    - path: src/make_dataset.py
+      hash: md5
+      md5: c9b5d2cb58d984bb29a5919045e9685c
+      size: 2136
+    params:
+      params.yaml:
+        data:
+          n_rows: 10000
+          seed: 42
+    outs:
+    - path: data/raw.csv
+      hash: md5
+      md5: bdcd65b4e5fe37a1399c1c40f63993e3
+      size: 299903
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bdcd65b4e5fe37a1399c1c40f63993e3
+      size: 299903
+    - path: src/validate_data.py
+      hash: md5
+      md5: e8e791246985239515527e9212eb8028
+      size: 1207

@@ -1,0 +1,14 @@
+stages:
+  generate:
+    cmd: python -m src.make_dataset
+    deps:
+      - src/make_dataset.py
+    params:
+      - data
+    outs:
+      - data/raw.csv
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+      - src/validate_data.py
+      - data/raw.csv

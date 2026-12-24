@@ -1,0 +1,9 @@
+pandas==2.2.2
+numpy==1.26.4
+pyyaml==6.0.1
+pandera==0.18.0
+multimethod<2.0
+pytest==8.0.0
+dvc==3.40.0
+pathspec<0.12
+dulwich<0.24
