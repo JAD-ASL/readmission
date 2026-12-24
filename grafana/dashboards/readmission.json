@@ -1,0 +1,236 @@
+{
+  "uid": "readmission",
+  "title": "Réadmission hospitalière",
+  "refresh": "5s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Admissions scorées",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COUNT(*) AS 'total' FROM admission_scores WHERE $__timeFilter(scored_at)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Alertes (risque élevé)",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT SUM(high_risk) AS 'alertes' FROM admission_scores WHERE $__timeFilter(scored_at)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Score de risque moyen",
+      "type": "stat",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT ROUND(AVG(risk_score),3) AS 'score' FROM admission_scores WHERE $__timeFilter(scored_at)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Débit (admissions par minute)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT $__timeGroup(scored_at,'1m') AS time, COUNT(*) AS 'admissions' FROM admission_scores WHERE $__timeFilter(scored_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Alertes par minute",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT $__timeGroup(scored_at,'1m') AS time, SUM(high_risk) AS 'alertes' FROM admission_scores WHERE $__timeFilter(scored_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Score de risque moyen dans le temps",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT $__timeGroup(scored_at,'1m') AS time, AVG(risk_score) AS 'risque' FROM admission_scores WHERE $__timeFilter(scored_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Âge moyen (suivi de la dérive)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT $__timeGroup(scored_at,'1m') AS time, AVG(age) AS 'age' FROM admission_scores WHERE $__timeFilter(scored_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Patients à contacter (20 risques les plus élevés)",
+      "type": "table",
+      "datasource": {
+        "type": "mysql",
+        "uid": "mysql-hospital"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "mysql",
+            "uid": "mysql-hospital"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT patient_id, admission_id, age, chronic_conditions, previous_stays_12m, ROUND(risk_score,3) AS risk_score, model_version FROM admission_scores WHERE $__timeFilter(scored_at) AND high_risk=1 ORDER BY risk_score DESC LIMIT 20"
+        }
+      ]
+    }
+  ]
+}
