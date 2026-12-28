@@ -24,3 +24,4 @@ kafka-python==2.2.15
 PyMySQL==1.1.1
 cryptography
 evidently==0.4.40
+matplotlib
